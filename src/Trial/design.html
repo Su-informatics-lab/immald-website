@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="IMMALD stepped-wedge cluster randomized study design">
+  <meta name="author" content="IMMALD">
+  <title>IMMALD - Study Design</title>
+  <script>try { var savedTheme = localStorage.getItem('immald-theme'); if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme); } catch (e) {}</script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link href="../bootstrap.min.css" rel="stylesheet">
+  <link href="../main.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body data-root="../" data-section="trial">
+  <div id="navbar-include"></div>
+  <div id="search-modal-include"></div>
+
+  <main role="main">
+    <div class="container marketing">
+      <h3 class="section-title">Study Design</h3>
+      <div class="row featurette">
+        <div class="col lead">
+          <p>IMMALD is a prospective, multicenter, pragmatic, <strong>stepped-wedge cluster randomized trial</strong>
+            conducted at four U.S. academic medical centers. The unit of randomization is the participating site and its
+            crossover sequence, not the individual participant.</p>
+          <figure class="figure-block">
+            <img src="../images/figures/stepped-wedge-design.png" alt="Stepped-wedge design: four sites over five 9-month periods; each site starts in usual care and crosses over to IMM one step later than the previous site" style="max-width: 900px;">
+            <figcaption>Figure 1. The IMMALD trial design. Months 0&ndash;45 of enrollment.</figcaption>
+          </figure>
+          <ul>
+            <li>All sites start with a usual-care (control) period, then cross over to IMM in a randomized sequence at
+              pre-defined 9-month intervals.</li>
+            <li>Once a site crosses over to IMM, the intervention remains in place through the end of the study.</li>
+            <li>About 50 participants are enrolled per site in each period: roughly 250 per site and 1,000 in total over
+              45 months of enrollment.</li>
+          </ul>
+
+          <h4 class="section-subtitle">Why a stepped-wedge design?</h4>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="info-card">
+                <h4>Each site is its own control</h4>
+                <p>Every site contributes observations under both usual care and IMM, minimizing the influence of
+                  differences in baseline infection rates and practices between sites.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <h4>Adjusts for time trends</h4>
+                <p>Staggered, randomized implementation allows the analysis to account for secular changes in practice
+                  over the course of the trial.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <h4>Avoids contamination</h4>
+                <p>Patients cared for on the same hospital units cannot realistically receive independent
+                  infection-prevention practices, which makes individual randomization impractical.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <h4>Practical rollout</h4>
+                <p>Sites implement and train one at a time rather than all intervention hospitals simultaneously.</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="section-subtitle">A pragmatic trial</h4>
+          <p>Consistent with PRECIS-2 principles, IMMALD uses a widely available intervention, usual care as the
+            comparator, broad eligibility, routine clinical settings, clinically relevant outcomes, and delivery that is
+            consistent with hospital practice. Some IMM components may already be used during usual-care periods; these
+            are documented rather than treated as protocol violations, so the trial measures the added benefit of
+            systematically implementing the complete bundle.</p>
+
+          <h4 class="section-subtitle">Sample size and power</h4>
+          <p>With 1,000 participants, the design provides an estimated <strong>86% power</strong> to detect a 50%
+            reduction in HAI, from 22% during control periods to 11% during IMM periods (intraclass correlation 0.05,
+            significance level 0.05). The primary analysis follows the intention-to-treat principle, classifying
+            participants by their site's study condition at enrollment.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-include"></div>
+
+  <script src="../popper.min.js"></script>
+  <script src="../bootstrap.min.js"></script>
+  <script src="../simple-dropdown.js"></script>
+  <script src="../theme-switcher.js"></script>
+  <script src="../include.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<nav class="navbar navbar-expand-md navbar-light">
+  <!-- Logo and Title row -->
+  <div class="logo-row">
+    <a class="navbar-brand" href="index.html" aria-label="IMMALD home">
+      <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 72" role="img" aria-label="IMMALD logo">
+        <path class="logo-primary" d="M36 3 L66 12 V36 C66 54 53 66 36 70 C19 66 6 54 6 36 V12 Z"/>
+        <path d="M36 9 L60 16.5 V36 C60 50.5 50 60.5 36 64 C22 60.5 12 50.5 12 36 V16.5 Z" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>
+        <path d="M15 34 C15 26 24 22.5 34 23.5 C42 24 50 22 57 24.5 C61 26 61 29.5 57.5 32 C51.5 37 44 42.5 36 48 C30 52 23.5 52.5 19.5 49 C16 46 15 40.5 15 34 Z" fill="#ffffff"/>
+        <path class="logo-accent-stroke" d="M34 24 C33 32 34.5 40 36 48" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <circle class="logo-accent" cx="57" cy="47" r="3.2"/>
+        <circle class="logo-accent" cx="50" cy="55" r="2.2"/>
+        <text class="logo-primary" x="80" y="44" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="1.5">IMMALD</text>
+        <text x="81" y="61" font-family="Arial, Helvetica, sans-serif" font-size="10.5" letter-spacing="1.1" fill="#6c757d">INFECTION MITIGATION</text>
+      </svg>
+    </a>
+    <div class="site-title">
+      <div class="site-subtitle">A pragmatic multicenter clinical trial funded by NIAAA</div>
+      <div class="site-name">Infection Mitigation Measures in Advanced Alcohol-Associated Liver Disease</div>
+    </div>
+
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu">
+        <i class="fas fa-palette"></i> Color theme
+      </button>
+      <ul class="theme-menu" id="themeMenu" role="menu" aria-labelledby="themeToggle"></ul>
+    </div>
+  </div>
+
+  <!-- Navigation row -->
+  <div class="nav-row">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item" id="nav-home">
+        <a class="nav-link" href="index.html">Home</a>
+      </li>
+      <li class="nav-item dropdown" id="nav-organization">
+        <a class="dropdown-toggle btn" id="organization" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Organization</a>
+        <ul class="dropdown-menu" aria-labelledby="organization">
+          <li><a class="dropdown-item" href="Organization/consortium.html">Consortium Structure</a></li>
+          <li><a class="dropdown-item" href="Organization/clinical-centers.html">Clinical Centers</a></li>
+          <li><a class="dropdown-item" href="Organization/dcc.html">Data Coordinating Center</a></li>
+        </ul>
+      </li>
+      <li class="nav-item dropdown" id="nav-trial">
+        <a class="dropdown-toggle btn" id="trial" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">The Trial</a>
+        <ul class="dropdown-menu" aria-labelledby="trial">
+          <li><a class="dropdown-item" href="Trial/overview.html">Trial Overview</a></li>
+          <li><a class="dropdown-item" href="Trial/background.html">Background &amp; Rationale</a></li>
+          <li><a class="dropdown-item" href="Trial/design.html">Study Design</a></li>
+          <li><a class="dropdown-item" href="Trial/intervention.html">IMM Intervention</a></li>
+          <li><a class="dropdown-item" href="Trial/eligibility.html">Eligibility</a></li>
+          <li><a class="dropdown-item" href="Trial/endpoints.html">Aims &amp; Endpoints</a></li>
+        </ul>
+      </li>
+      <li class="nav-item dropdown" id="nav-conduct">
+        <a class="dropdown-toggle btn" id="conduct" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Study Conduct</a>
+        <ul class="dropdown-menu" aria-labelledby="conduct">
+          <li><a class="dropdown-item" href="Conduct/enrollment.html">Enrollment &amp; Consent</a></li>
+          <li><a class="dropdown-item" href="Conduct/schedule.html">Schedule of Events</a></li>
+          <li><a class="dropdown-item" href="Conduct/follow-up.html">Day 30 &amp; Day 90 Follow-up</a></li>
+          <li><a class="dropdown-item" href="Conduct/data-safety.html">Data Quality &amp; Safety</a></li>
+        </ul>
+      </li>
+      <li class="nav-item" id="nav-timeline">
+        <a class="nav-link" href="Timeline/milestones.html">Timeline</a>
+      </li>
+      <li class="nav-item" id="nav-publications">
+        <a class="nav-link" href="Publications/publications.html">Publications</a>
+      </li>
+    </ul>
+
+    <form class="form-inline my-2 my-lg-0" id="searchForm">
+      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" id="searchInput">
+      <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">
+        <i class="fas fa-search"></i>
+      </button>
+    </form>
+
+    <span class="navbar-text ml-2">
+      <small><a class="nav-link" href="https://redcap.uits.iu.edu/" target="_blank" rel="noopener">IU REDCap</a></small>
+    </span>
+  </div>
+</nav>
