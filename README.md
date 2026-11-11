@@ -31,7 +31,7 @@ src/
 
 ## Color themes
 
-Five presets are defined at the top of `src/main.css` (`blue` default, `crimson`, `teal`, `navy`, `forest`).
+Eight presets are defined at the top of `src/main.css` (`blue` default, `navy`, `nci`, `ocean`, `slate`, `lavender`, `dusk`, `coral`).
 The picker stores the choice in `localStorage` (`immald-theme`). Once a theme is chosen, set it as the `:root`
 default in `main.css` and remove the switcher if no longer needed.
 
@@ -45,4 +45,5 @@ python3 build_search_index.py
 
 ## Source materials
 
-Content is summarized from the IMMALD Study Protocol (v1.0, 9.12.2026) and the IMMALD summary slides (9.14.2026).
+Content is summarized from the IMMALD Study Protocol (v1.0, dated 9.30.2026, file `10.5.26`) and the IMMALD summary
+slides (10.24.2026). Where the two sources disagree, the site follows the protocol.

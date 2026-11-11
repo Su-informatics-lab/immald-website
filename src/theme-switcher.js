@@ -5,10 +5,13 @@
   var DEFAULT_THEME = 'blue';
   var THEMES = [
     { id: 'blue', label: 'Steel Blue (AlcHepNet)', colors: ['#80abc1', '#3f677b'] },
-    { id: 'crimson', label: 'IU Crimson', colors: ['#990000', '#c9a26b'] },
-    { id: 'teal', label: 'Clinical Teal', colors: ['#127a7a', '#5fb3ad'] },
     { id: 'navy', label: 'Navy & Orange', colors: ['#1f3a68', '#e8792b'] },
-    { id: 'forest', label: 'Forest Green', colors: ['#3d7a3a', '#8dbf6a'] }
+    { id: 'nci', label: 'NCI Blue & Teal', colors: ['#007bbd', '#298085'] },
+    { id: 'ocean', label: 'Deep Ocean', colors: ['#034078', '#1282a2'] },
+    { id: 'slate', label: 'Slate Teal & Peach', colors: ['#264653', '#e29578'] },
+    { id: 'lavender', label: 'Lab Lavender', colors: ['#5b4bb7', '#b8a7ff'] },
+    { id: 'dusk', label: 'Dusk Slate & Rose', colors: ['#4a4e69', '#c9ada7'] },
+    { id: 'coral', label: 'Deep Sea & Coral', colors: ['#003459', '#d93d42'] }
   ];
 
   function currentTheme() {

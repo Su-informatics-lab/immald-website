@@ -14,30 +14,6 @@
     --link-color: #2e6a88;
 }
 
-[data-theme="crimson"] {
-    --navbar-bg-color: #990000;
-    --dropdown-bg-color: #660000;
-    --title-color: #7d110c;
-    --btn-primary-bg: #990000;
-    --btn-primary-hover: #660000;
-    --footer-bg-color: #efe9e6;
-    --accent-color: #c9a26b;
-    --accent-soft: #f8f2ef;
-    --link-color: #990000;
-}
-
-[data-theme="teal"] {
-    --navbar-bg-color: #127a7a;
-    --dropdown-bg-color: #0b4f4f;
-    --title-color: #0e6363;
-    --btn-primary-bg: #127a7a;
-    --btn-primary-hover: #0b4f4f;
-    --footer-bg-color: #dbeeec;
-    --accent-color: #5fb3ad;
-    --accent-soft: #edf7f6;
-    --link-color: #0e6e6e;
-}
-
 [data-theme="navy"] {
     --navbar-bg-color: #1f3a68;
     --dropdown-bg-color: #13264a;
@@ -50,16 +26,76 @@
     --link-color: #2a4f8f;
 }
 
-[data-theme="forest"] {
-    --navbar-bg-color: #3d7a3a;
-    --dropdown-bg-color: #285226;
-    --title-color: #2f5f2c;
-    --btn-primary-bg: #3d7a3a;
-    --btn-primary-hover: #285226;
-    --footer-bg-color: #e3eee1;
-    --accent-color: #8dbf6a;
-    --accent-soft: #f0f6ee;
-    --link-color: #2f6a2b;
+[data-theme="nci"] {
+    --navbar-bg-color: #007bbd;
+    --dropdown-bg-color: #004971;
+    --title-color: #004971;
+    --btn-primary-bg: #007bbd;
+    --btn-primary-hover: #004971;
+    --footer-bg-color: #e1f0f8;
+    --accent-color: #298085;
+    --accent-soft: #eef6fb;
+    --link-color: #005f92;
+}
+
+[data-theme="ocean"] {
+    --navbar-bg-color: #034078;
+    --dropdown-bg-color: #001f54;
+    --title-color: #034078;
+    --btn-primary-bg: #1282a2;
+    --btn-primary-hover: #034078;
+    --footer-bg-color: #e3edf5;
+    --accent-color: #1282a2;
+    --accent-soft: #eef5f9;
+    --link-color: #0f6f8c;
+}
+
+[data-theme="slate"] {
+    --navbar-bg-color: #264653;
+    --dropdown-bg-color: #1b333d;
+    --title-color: #264653;
+    --btn-primary-bg: #1f7a70;
+    --btn-primary-hover: #264653;
+    --footer-bg-color: #e4efee;
+    --accent-color: #e29578;
+    --accent-soft: #fbf1ec;
+    --link-color: #1f7a70;
+}
+
+[data-theme="lavender"] {
+    --navbar-bg-color: #5b4bb7;
+    --dropdown-bg-color: #2a2455;
+    --title-color: #4a3ca8;
+    --btn-primary-bg: #6a5acd;
+    --btn-primary-hover: #2a2455;
+    --footer-bg-color: #ece9fb;
+    --accent-color: #b8a7ff;
+    --accent-soft: #f5f3ff;
+    --link-color: #5646b8;
+}
+
+[data-theme="dusk"] {
+    --navbar-bg-color: #4a4e69;
+    --dropdown-bg-color: #22223b;
+    --title-color: #3b3f5c;
+    --btn-primary-bg: #4a4e69;
+    --btn-primary-hover: #22223b;
+    --footer-bg-color: #ece6e4;
+    --accent-color: #c9ada7;
+    --accent-soft: #f6f0ee;
+    --link-color: #4a4e69;
+}
+
+[data-theme="coral"] {
+    --navbar-bg-color: #003459;
+    --dropdown-bg-color: #011627;
+    --title-color: #003459;
+    --btn-primary-bg: #d93d42;
+    --btn-primary-hover: #b32d32;
+    --footer-bg-color: #e3ecf5;
+    --accent-color: #7cb8ff;
+    --accent-soft: #eef5ff;
+    --link-color: #0b5394;
 }
 
 /* GLOBAL STYLES
