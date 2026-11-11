@@ -271,7 +271,13 @@ table.border-0 td {
 }
 
 .navbar-nav .nav-item {
-    margin-right: 0.5rem;
+    margin-right: 0;
+}
+
+/* Three classes to outrank Bootstrap's .navbar-expand-md .navbar-nav .nav-link padding */
+.nav-row .navbar-nav .nav-link {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
 }
 
 .navbar-nav .nav-link {
@@ -302,7 +308,7 @@ table.border-0 td {
     font-size: 0.9rem;
     font-weight: 400;
     color: #ffffff !important;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 1rem;
     letter-spacing: 0.02em;
     transition: all 0.2s ease;
     border: none;
@@ -1566,6 +1572,15 @@ a:hover {
     color: var(--title-color);
     display: inline-block;
     min-width: 6rem;
+}
+
+/* Tint of the red used for the highlight boxes on the timeline figure */
+.milestone-list .milestone-key {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    margin: -0.2rem 0 -0.2rem -0.75rem;
+    background-color: rgba(192, 0, 0, 0.1);
+    border-radius: 4px;
 }
 
 .org-item.org-text a {
