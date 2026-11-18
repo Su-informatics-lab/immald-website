@@ -32,7 +32,8 @@ src/
 ## Color themes
 
 Eight presets are defined at the top of `src/main.css` (`blue` default, `navy`, `nci`, `ocean`, `slate`, `lavender`, `dusk`, `coral`).
-The picker stores the choice in `localStorage` (`immald-theme`). Once a theme is chosen, set it as the `:root`
+The picker stores the choice in `localStorage` (`immald-theme`). A "Lightness (test)" slider at the bottom of the picker shifts the
+selected theme's dark colors for review (`immald-theme-lightness`); remove the slider from `theme-switcher.js` once a theme is final. Once a theme is chosen, set it as the `:root`
 default in `main.css` and remove the switcher if no longer needed.
 
 ## Search

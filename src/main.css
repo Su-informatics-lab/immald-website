@@ -15,9 +15,9 @@
 }
 
 [data-theme="navy"] {
-    --navbar-bg-color: #1f3a68;
-    --dropdown-bg-color: #13264a;
-    --title-color: #1f3a68;
+    --navbar-bg-color: #2d5497;
+    --dropdown-bg-color: #203f7b;
+    --title-color: #2d5497;
     --btn-primary-bg: #d9691c;
     --btn-primary-hover: #b05312;
     --footer-bg-color: #e4e9f2;
@@ -39,11 +39,11 @@
 }
 
 [data-theme="ocean"] {
-    --navbar-bg-color: #034078;
-    --dropdown-bg-color: #001f54;
-    --title-color: #034078;
+    --navbar-bg-color: #0460b4;
+    --dropdown-bg-color: #003691;
+    --title-color: #0460b4;
     --btn-primary-bg: #1282a2;
-    --btn-primary-hover: #034078;
+    --btn-primary-hover: #0460b4;
     --footer-bg-color: #e3edf5;
     --accent-color: #1282a2;
     --accent-soft: #eef5f9;
@@ -51,11 +51,11 @@
 }
 
 [data-theme="slate"] {
-    --navbar-bg-color: #264653;
-    --dropdown-bg-color: #1b333d;
-    --title-color: #264653;
+    --navbar-bg-color: #39697d;
+    --dropdown-bg-color: #2e5667;
+    --title-color: #39697d;
     --btn-primary-bg: #1f7a70;
-    --btn-primary-hover: #264653;
+    --btn-primary-hover: #39697d;
     --footer-bg-color: #e4efee;
     --accent-color: #e29578;
     --accent-soft: #fbf1ec;
@@ -63,11 +63,11 @@
 }
 
 [data-theme="lavender"] {
-    --navbar-bg-color: #5b4bb7;
-    --dropdown-bg-color: #2a2455;
+    --navbar-bg-color: #7c6fc6;
+    --dropdown-bg-color: #3c3379;
     --title-color: #4a3ca8;
     --btn-primary-bg: #6a5acd;
-    --btn-primary-hover: #2a2455;
+    --btn-primary-hover: #3c3379;
     --footer-bg-color: #ece9fb;
     --accent-color: #b8a7ff;
     --accent-soft: #f5f3ff;
@@ -75,21 +75,21 @@
 }
 
 [data-theme="dusk"] {
-    --navbar-bg-color: #4a4e69;
-    --dropdown-bg-color: #22223b;
+    --navbar-bg-color: #63698d;
+    --dropdown-bg-color: #383862;
     --title-color: #3b3f5c;
-    --btn-primary-bg: #4a4e69;
-    --btn-primary-hover: #22223b;
+    --btn-primary-bg: #63698d;
+    --btn-primary-hover: #383862;
     --footer-bg-color: #ece6e4;
     --accent-color: #c9ada7;
     --accent-soft: #f6f0ee;
-    --link-color: #4a4e69;
+    --link-color: #63698d;
 }
 
 [data-theme="coral"] {
-    --navbar-bg-color: #003459;
-    --dropdown-bg-color: #011627;
-    --title-color: #003459;
+    --navbar-bg-color: #005896;
+    --dropdown-bg-color: #033863;
+    --title-color: #005896;
     --btn-primary-bg: #d93d42;
     --btn-primary-hover: #b32d32;
     --footer-bg-color: #e3ecf5;
@@ -1444,6 +1444,24 @@ a:hover {
 
 .theme-option.selected .theme-check {
     visibility: visible;
+}
+
+.theme-slider-row {
+    padding: 0.6rem 1rem 0.4rem;
+    border-top: 1px solid #dee2e6;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: #495057;
+}
+
+.theme-slider-row label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.2rem;
+}
+
+.theme-slider-row input[type="range"] {
+    width: 100%;
 }
 
 /* Content components */
