@@ -1446,22 +1446,80 @@ a:hover {
     visibility: visible;
 }
 
-.theme-slider-row {
-    padding: 0.6rem 1rem 0.4rem;
+.theme-custom {
+    padding: 0.6rem 1rem 0.5rem;
     border-top: 1px solid #dee2e6;
     margin-top: 0.3rem;
     font-size: 0.8rem;
     color: #495057;
 }
 
+.theme-custom-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.theme-reset {
+    border: 1px solid #ced4da;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.6rem;
+    color: #495057;
+    cursor: pointer;
+}
+
+.theme-slider-row + .theme-slider-row {
+    margin-top: 0.5rem;
+}
+
 .theme-slider-row label {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 0.2rem;
+    align-items: center;
+    margin-bottom: 0.15rem;
 }
 
-.theme-slider-row input[type="range"] {
+.theme-slider-row label .theme-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+    background: #e9ecef;
+}
+
+.theme-hue {
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    outline: none;
+    background: linear-gradient(to right,
+        hsl(0, 34%, 55%), hsl(60, 34%, 55%), hsl(120, 34%, 55%), hsl(180, 34%, 55%),
+        hsl(240, 34%, 55%), hsl(300, 34%, 55%), hsl(360, 34%, 55%));
+}
+
+.theme-hue::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #495057;
+    cursor: pointer;
+}
+
+.theme-hue::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #495057;
+    cursor: pointer;
 }
 
 /* Content components */

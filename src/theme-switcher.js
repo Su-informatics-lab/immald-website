@@ -18,44 +18,69 @@
     return document.documentElement.getAttribute('data-theme') || DEFAULT_THEME;
   }
 
-  // Lightness slider (for review only): shifts the theme's dark colors by -30..+30 points.
-  var LIGHTNESS_KEY = 'immald-theme-lightness';
-  var SHIFTED_VARS = ['--navbar-bg-color', '--dropdown-bg-color', '--title-color',
-    '--btn-primary-bg', '--btn-primary-hover', '--link-color'];
+  // Custom colors (for review): two hue sliders. "Major" drives the navbar, titles, buttons, and
+  // links; "Minor" drives the accent. Saturation/lightness are fixed so no choice comes out too dark.
+  var MAJOR_KEY = 'immald-theme-major';
+  var MINOR_KEY = 'immald-theme-minor';
+  var MAJOR_VARS = {
+    '--navbar-bg-color': [34, 63],
+    '--dropdown-bg-color': [39, 29],
+    '--title-color': [32, 36],
+    '--btn-primary-bg': [32, 36],
+    '--btn-primary-hover': [39, 29],
+    '--link-color': [50, 36],
+    '--footer-bg-color': [35, 90]
+  };
+  var MINOR_VARS = {
+    '--accent-color': [34, 63],
+    '--accent-soft': [36, 95]
+  };
+  var ALL_CUSTOM_VARS = Object.keys(MAJOR_VARS).concat(Object.keys(MINOR_VARS));
 
-  function hexToHsl(hex) {
-    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
-    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, s = 0;
-    if (max !== min) {
-      var d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-      else if (max === g) h = (b - r) / d + 2;
-      else h = (r - g) / d + 4;
-      h /= 6;
-    }
-    return [h * 360, s * 100, l * 100];
+  function savedHue(key) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null || v === '' ? null : parseInt(v, 10);
+    } catch (e) { return null; }
   }
 
-  function savedLightness() {
-    try { return parseInt(localStorage.getItem(LIGHTNESS_KEY), 10) || 0; } catch (e) { return 0; }
+  function hsl(h, sl) {
+    return 'hsl(' + h + ', ' + sl[0] + '%, ' + sl[1] + '%)';
   }
 
-  function applyLightness(shift) {
+  function applyCustom() {
     var root = document.documentElement;
-    SHIFTED_VARS.forEach(function (name) { root.style.removeProperty(name); });
-    if (shift) {
-      var base = getComputedStyle(root);
-      SHIFTED_VARS.forEach(function (name) {
-        var hex = base.getPropertyValue(name).trim();
-        if (!/^#[0-9a-f]{6}$/i.test(hex)) return;
-        var hsl = hexToHsl(hex);
-        var l = Math.max(0, Math.min(100, hsl[2] + shift));
-        root.style.setProperty(name, 'hsl(' + hsl[0].toFixed(1) + ', ' + hsl[1].toFixed(1) + '%, ' + l.toFixed(1) + '%)');
-      });
+    ALL_CUSTOM_VARS.forEach(function (name) { root.style.removeProperty(name); });
+    var major = savedHue(MAJOR_KEY), minor = savedHue(MINOR_KEY);
+    if (major !== null) {
+      Object.keys(MAJOR_VARS).forEach(function (name) { root.style.setProperty(name, hsl(major, MAJOR_VARS[name])); });
     }
-    try { localStorage.setItem(LIGHTNESS_KEY, String(shift)); } catch (e) {}
-    $('#themeLightnessValue').text((shift > 0 ? '+' : '') + shift);
+    if (minor !== null) {
+      Object.keys(MINOR_VARS).forEach(function (name) { root.style.setProperty(name, hsl(minor, MINOR_VARS[name])); });
+    }
+    $('#themeMajorSwatch').css('background', major === null ? '' : hsl(major, [34, 50]));
+    $('#themeMinorSwatch').css('background', minor === null ? '' : hsl(minor, [34, 50]));
+    $('#themeMajorValue').text(major === null ? 'preset' : major + '\u00b0');
+    $('#themeMinorValue').text(minor === null ? 'preset' : minor + '\u00b0');
+    $('#themeCustomReset').toggle(major !== null || minor !== null);
+  }
+
+  function sliderRow(id, label, key) {
+    var hue = savedHue(key);
+    return '<div class="theme-slider-row">' +
+      '<label for="' + id + '"><span><span class="theme-swatch" id="' + id + 'Swatch"></span> ' + label + '</span>' +
+      '<span id="' + id + 'Value"></span></label>' +
+      '<input type="range" class="theme-hue" id="' + id + '" data-key="' + key + '" min="0" max="360" step="2" value="' + (hue === null ? 200 : hue) + '">' +
+      '</div>';
+  }
+
+  function customSection() {
+    return '<li class="theme-custom">' +
+      '<div class="theme-custom-title">Custom colors (test)' +
+      '<button type="button" class="theme-reset" id="themeCustomReset">Reset</button></div>' +
+      sliderRow('themeMajor', 'Major color', MAJOR_KEY) +
+      sliderRow('themeMinor', 'Minor color', MINOR_KEY) +
+      '</li>';
   }
 
   function applyTheme(themeId) {
@@ -69,7 +94,7 @@
       var selected = $(this).data('theme') === themeId;
       $(this).toggleClass('selected', selected).attr('aria-checked', selected);
     });
-    applyLightness(savedLightness());
+    applyCustom();
   }
 
   function closeMenu() {
@@ -89,24 +114,26 @@
         '<i class="fas fa-check theme-check"></i></button></li>'
       );
     });
-    var shift = savedLightness();
-    $menu.append(
-      '<li class="theme-slider-row">' +
-      '<label for="themeLightness">Lightness (test) <span id="themeLightnessValue">' + (shift > 0 ? '+' : '') + shift + '</span></label>' +
-      '<input type="range" id="themeLightness" min="-30" max="30" step="2" value="' + shift + '">' +
-      '</li>'
-    );
+    $menu.append(customSection());
     applyTheme(currentTheme());
   }
 
   $(document).on('navbar:loaded', buildMenu);
 
-  $(document).on('click', '.theme-slider-row', function (e) {
+  $(document).on('click', '.theme-custom', function (e) {
     e.stopPropagation();
   });
 
-  $(document).on('input change', '#themeLightness', function () {
-    applyLightness(parseInt(this.value, 10) || 0);
+  $(document).on('input change', '.theme-hue', function () {
+    try { localStorage.setItem($(this).data('key'), String(this.value)); } catch (e) {}
+    applyCustom();
+  });
+
+  $(document).on('click', '#themeCustomReset', function (e) {
+    e.stopPropagation();
+    try { localStorage.removeItem(MAJOR_KEY); localStorage.removeItem(MINOR_KEY); } catch (e2) {}
+    $('#themeMajor, #themeMinor').val(200);
+    applyCustom();
   });
 
   $(document).on('click', '#themeToggle', function (e) {
