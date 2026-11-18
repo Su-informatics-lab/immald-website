@@ -48,29 +48,51 @@
     return 'hsl(' + h + ', ' + sl[0] + '%, ' + sl[1] + '%)';
   }
 
+  function hueOf(hex) {
+    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, h = 0;
+    if (d) {
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+    }
+    return Math.round(h * 60);
+  }
+
+  // Hue of the active preset's color for a variable, so the sliders start where the preset sits.
+  function presetHue(name) {
+    var hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return /^#[0-9a-f]{6}$/i.test(hex) ? hueOf(hex) : 200;
+  }
+
   function applyCustom() {
     var root = document.documentElement;
     ALL_CUSTOM_VARS.forEach(function (name) { root.style.removeProperty(name); });
     var major = savedHue(MAJOR_KEY), minor = savedHue(MINOR_KEY);
+    var majorBase = presetHue('--navbar-bg-color'), minorBase = presetHue('--accent-color');
     if (major !== null) {
       Object.keys(MAJOR_VARS).forEach(function (name) { root.style.setProperty(name, hsl(major, MAJOR_VARS[name])); });
     }
     if (minor !== null) {
       Object.keys(MINOR_VARS).forEach(function (name) { root.style.setProperty(name, hsl(minor, MINOR_VARS[name])); });
     }
-    $('#themeMajorSwatch').css('background', major === null ? '' : hsl(major, [34, 50]));
-    $('#themeMinorSwatch').css('background', minor === null ? '' : hsl(minor, [34, 50]));
-    $('#themeMajorValue').text(major === null ? 'preset' : major + '\u00b0');
-    $('#themeMinorValue').text(minor === null ? 'preset' : minor + '\u00b0');
+    var majorShown = major === null ? majorBase : major, minorShown = minor === null ? minorBase : minor;
+    $('#themeMajor').val(majorShown);
+    $('#themeMinor').val(minorShown);
+    $('#themeMajorSwatch').css('background', major === null ? 'var(--navbar-bg-color)' : hsl(major, [34, 50]));
+    $('#themeMinorSwatch').css('background', minor === null ? 'var(--accent-color)' : hsl(minor, [34, 50]));
+    $('#themeMajorValue').text(majorShown + '\u00b0' + (major === null ? ' (preset)' : ''));
+    $('#themeMinorValue').text(minorShown + '\u00b0' + (minor === null ? ' (preset)' : ''));
     $('#themeCustomReset').toggle(major !== null || minor !== null);
   }
 
   function sliderRow(id, label, key) {
     var hue = savedHue(key);
+    if (hue === null) hue = presetHue(key === MAJOR_KEY ? '--navbar-bg-color' : '--accent-color');
     return '<div class="theme-slider-row">' +
       '<label for="' + id + '"><span><span class="theme-swatch" id="' + id + 'Swatch"></span> ' + label + '</span>' +
       '<span id="' + id + 'Value"></span></label>' +
-      '<input type="range" class="theme-hue" id="' + id + '" data-key="' + key + '" min="0" max="360" step="2" value="' + (hue === null ? 200 : hue) + '">' +
+      '<input type="range" class="theme-hue" id="' + id + '" data-key="' + key + '" min="0" max="360" step="2" value="' + hue + '">' +
       '</div>';
   }
 
@@ -132,7 +154,6 @@
   $(document).on('click', '#themeCustomReset', function (e) {
     e.stopPropagation();
     try { localStorage.removeItem(MAJOR_KEY); localStorage.removeItem(MINOR_KEY); } catch (e2) {}
-    $('#themeMajor, #themeMinor').val(200);
     applyCustom();
   });
 
@@ -145,6 +166,7 @@
 
   $(document).on('click', '#themeMenu .theme-option', function (e) {
     e.stopPropagation();
+    try { localStorage.removeItem(MAJOR_KEY); localStorage.removeItem(MINOR_KEY); } catch (e2) {}
     applyTheme($(this).data('theme'));
     closeMenu();
   });
