@@ -22,9 +22,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Assemble site (current at /, pre-feedback snapshot at /v1/)
+        run: |
+          mkdir -p _site/v1
+          cp -R src/. _site/
+          git archive c407140 src | tar -x -C _site/v1 --strip-components=1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: src
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

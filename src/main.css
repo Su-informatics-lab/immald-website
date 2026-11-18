@@ -600,6 +600,16 @@ abbr[title] {
     line-height: 1;
 }
 
+.carousel-caption h1.hero-title {
+    font-size: 2.5rem;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+
+.roster-table th {
+    white-space: nowrap;
+}
+
 .carousel-item {
     height: 32rem;
     background-color: #777;
