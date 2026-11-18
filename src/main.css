@@ -1603,8 +1603,13 @@ a:hover {
 
 @media (max-width: 1199px) {
     .logo-row {
-        padding-left: 9rem;
-        padding-right: 9rem;
+        padding-left: 8rem;
+        padding-right: 8rem;
+    }
+
+    .site-subtitle {
+        font-size: 0.85rem;
+        white-space: nowrap;
     }
 }
 
