@@ -26,14 +26,14 @@
     '--navbar-bg-color': [34, 63],
     '--dropdown-bg-color': [39, 29],
     '--title-color': [32, 36],
-    '--btn-primary-bg': [32, 36],
-    '--btn-primary-hover': [39, 29],
     '--link-color': [50, 36],
     '--footer-bg-color': [35, 90]
   };
   var MINOR_VARS = {
-    '--accent-color': [34, 63],
-    '--accent-soft': [36, 95]
+    '--accent-color': [45, 55],
+    '--accent-soft': [36, 95],
+    '--btn-primary-bg': [45, 45],
+    '--btn-primary-hover': [45, 36]
   };
   var ALL_CUSTOM_VARS = Object.keys(MAJOR_VARS).concat(Object.keys(MINOR_VARS));
 
@@ -59,17 +59,28 @@
     return Math.round(h * 60);
   }
 
-  // Hue of the active preset's color for a variable, so the sliders start where the preset sits.
-  function presetHue(name) {
-    var hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return /^#[0-9a-f]{6}$/i.test(hex) ? hueOf(hex) : 200;
+  // Hue of the active preset's swatch (0 = major, 1 = minor), so the sliders start where the preset sits.
+  function presetHue(index) {
+    var id = currentTheme();
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === id) return hueOf(THEMES[i].colors[index]);
+    }
+    return 200;
+  }
+
+  function presetSwatch(index) {
+    var id = currentTheme();
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === id) return THEMES[i].colors[index];
+    }
+    return '';
   }
 
   function applyCustom() {
     var root = document.documentElement;
     ALL_CUSTOM_VARS.forEach(function (name) { root.style.removeProperty(name); });
     var major = savedHue(MAJOR_KEY), minor = savedHue(MINOR_KEY);
-    var majorBase = presetHue('--navbar-bg-color'), minorBase = presetHue('--accent-color');
+    var majorBase = presetHue(0), minorBase = presetHue(1);
     if (major !== null) {
       Object.keys(MAJOR_VARS).forEach(function (name) { root.style.setProperty(name, hsl(major, MAJOR_VARS[name])); });
     }
@@ -79,8 +90,8 @@
     var majorShown = major === null ? majorBase : major, minorShown = minor === null ? minorBase : minor;
     $('#themeMajor').val(majorShown);
     $('#themeMinor').val(minorShown);
-    $('#themeMajorSwatch').css('background', major === null ? 'var(--navbar-bg-color)' : hsl(major, [34, 50]));
-    $('#themeMinorSwatch').css('background', minor === null ? 'var(--accent-color)' : hsl(minor, [34, 50]));
+    $('#themeMajorSwatch').css('background', major === null ? presetSwatch(0) : hsl(major, [34, 50]));
+    $('#themeMinorSwatch').css('background', minor === null ? presetSwatch(1) : hsl(minor, [45, 50]));
     $('#themeMajorValue').text(majorShown + '\u00b0' + (major === null ? ' (preset)' : ''));
     $('#themeMinorValue').text(minorShown + '\u00b0' + (minor === null ? ' (preset)' : ''));
     $('#themeCustomReset').toggle(major !== null || minor !== null);
@@ -88,7 +99,7 @@
 
   function sliderRow(id, label, key) {
     var hue = savedHue(key);
-    if (hue === null) hue = presetHue(key === MAJOR_KEY ? '--navbar-bg-color' : '--accent-color');
+    if (hue === null) hue = presetHue(key === MAJOR_KEY ? 0 : 1);
     return '<div class="theme-slider-row">' +
       '<label for="' + id + '"><span><span class="theme-swatch" id="' + id + 'Swatch"></span> ' + label + '</span>' +
       '<span id="' + id + 'Value"></span></label>' +
