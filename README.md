@@ -20,8 +20,7 @@ src/
 ├── index.html                 Home (carousel, about, trial summary, institutions)
 ├── Organization/              Consortium structure, clinical centers, DCC
 ├── Trial/                     Overview, background, design, IMM, eligibility, aims & endpoints
-├── Conduct/                   Enrollment & consent, schedule of events, follow-up, data quality & safety
-├── Timeline/  Publications/
+├── Publications/
 ├── navbar.html  footer.html  search-modal.html
 ├── include.js                 Loads shared includes; subfolder pages set <body data-root="../">
 ├── theme-switcher.js          "Color theme" picker (top-right of header)
