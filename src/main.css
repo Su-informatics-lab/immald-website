@@ -1711,12 +1711,13 @@ a:hover {
     border-radius: 4px;
 }
 
-.org-item.org-text a {
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: var(--title-color);
-    text-align: center;
-    text-decoration: none;
+/* IU.png has wide transparent margins, so the trident renders small at box size */
+.org-item img[src*="IU.png"] {
+    transform: scale(1.6);
+}
+
+.org-item:has(img[src*="IU.png"]) {
+    overflow: hidden;
 }
 
 @media (max-width: 1199px) {
